@@ -1,0 +1,5 @@
+.claude/
+.omc/
+*.pptx
+make_ppt.py
+__pycache__/

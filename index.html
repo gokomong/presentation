@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>고경명</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&family=JetBrains+Mono:wght@500;700&display=swap');
+
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; }
+    .reveal-viewport { background: #000; width: 100vw !important; height: 100vh !important; }
+    .reveal { font-family: 'Noto Sans KR', sans-serif; width: 100vw !important; height: 100vh !important; }
+    .reveal .slides { width: 100vw !important; height: 100vh !important; }
+    .reveal .slides section {
+      background: #000;
+      color: #fff;
+      width: 100vw !important;
+      height: 100vh !important;
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6vw;
+      box-sizing: border-box;
+      top: 0 !important;
+      left: 0 !important;
+      font-size: 1.6vw;
+    }
+    .reveal .progress { display: none; }
+    .reveal .controls { display: none; }
+
+    /* ── 공통 타이포 (vw 단위로 전체화면 대응) ── */
+    .xl  { font-size: 12vw;  font-weight: 900; line-height: 1.0; letter-spacing: -0.03em; }
+    .lg  { font-size: 7vw;   font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; }
+    .md  { font-size: 4vw;   font-weight: 700; line-height: 1.3; }
+    .sm  { font-size: 1.6vw; font-weight: 300; color: #888; line-height: 1.7; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* ── 색상 ── */
+    .red   { color: #ff2222; }
+    .gray  { color: #666; }
+    .dim   { color: #444; }
+
+    /* ── 전체화면 이미지 슬라이드 ── */
+    .slide-img {
+      padding: 0 !important;
+      align-items: stretch !important;
+      justify-content: stretch !important;
+    }
+    .slide-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #f0f0eb;
+    }
+
+    /* ── 포트 그리드 ── */
+    .port-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 1100px;
+    }
+    .port-card {
+      border: 1px solid #1a1a1a;
+      border-radius: 8px;
+      padding: 14px 16px;
+      text-align: left;
+      background: #0a0a0a;
+    }
+    .port-card .pn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.7em;
+      font-weight: 700;
+      color: #fff;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .port-card .pd { font-size: 0.78em; color: #555; }
+
+    /* ── 타임라인 ── */
+    .timeline { width: 100%; max-width: 740px; text-align: left; }
+    .tl-row { display: flex; gap: 28px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #111; }
+    .tl-row:last-child { border-bottom: none; }
+    .tl-y { font-family: 'JetBrains Mono', monospace; font-size: 0.85em; color: #999; min-width: 80px; flex-shrink: 0; }
+    .tl-t { font-size: 1.05em; color: #ccc; font-weight: 300; }
+
+    /* ── 다이어그램 (비관/낙관) ── */
+    .spectrum {
+      width: 100%;
+      max-width: 860px;
+      position: relative;
+      margin-top: 20px;
+    }
+    .spec-bar {
+      height: 4px;
+      background: linear-gradient(to right, #ff4444, #888, #44aaff);
+      border-radius: 2px;
+      margin: 60px 0 50px;
+      position: relative;
+    }
+    .spec-labels { display: flex; justify-content: space-between; font-size: 1em; color: #888; }
+    .spec-dot {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .spec-dot.me { background: #ff2222; width: 24px; height: 24px; }
+    .spec-dot-label {
+      position: absolute;
+      top: -38px;
+      transform: translateX(-50%);
+      font-size: 0.85em;
+      white-space: nowrap;
+      color: #888;
+    }
+    .spec-dot.me + .spec-dot-label { color: #ff2222; font-weight: 700; }
+    .nobody-label {
+      position: absolute;
+      bottom: -38px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.8em;
+      color: #444;
+      white-space: nowrap;
+    }
+
+    /* ── AI 로고 3개 ── */
+    .ai-logos { display: flex; gap: 60px; align-items: center; justify-content: center; margin-top: 30px; }
+    .ai-logo {
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }
+    .ai-icon {
+      width: 100px; height: 100px; border-radius: 22px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.8em; font-weight: 900;
+    }
+    .ai-label { font-size: 0.9em; color: #666; }
+
+    /* ── 플로우 다이어그램 ── */
+    .flow-diagram {
+      display: flex;
+      gap: 0;
+      align-items: center;
+      width: 100%;
+      max-width: 960px;
+    }
+    .flow-col { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .flow-arrow-mid { font-size: 2.5em; color: #333; padding: 0 20px; flex-shrink: 0; }
+    .flow-item {
+      background: #0d0d0d;
+      border: 1px solid #1a1a1a;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.95em;
+      color: #aaa;
+      text-align: left;
+    }
+    .flow-item.result {
+      background: #111;
+      border-color: #333;
+      color: #fff;
+    }
+    .flow-col-label { font-size: 0.75em; color: #444; font-family: 'JetBrains Mono', monospace; margin-bottom: 8px; text-align: left; letter-spacing: 0.1em; }
+
+    /* ── 작업물 플레이스홀더 ── */
+    .work-ph {
+      width: 100%;
+      max-width: 800px;
+      height: 340px;
+      border: 1px dashed #222;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      margin-top: 24px;
+    }
+    .work-ph img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+
+    /* 헤드라인 뉴스 모형 */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      width: 100%;
+      max-width: 860px;
+      margin-top: 16px;
+    }
+    .news-card {
+      background: #0a0a0a;
+      border: 1px solid #1a1a1a;
+      border-radius: 8px;
+      padding: 16px 20px;
+      text-align: left;
+    }
+    .news-source { font-size: 0.68em; color: #ff2222; font-family: 'JetBrains Mono', monospace; margin-bottom: 6px; letter-spacing: 0.08em; }
+    .news-title  { font-size: 0.9em; color: #ddd; line-height: 1.5; font-weight: 400; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+  <!-- 01 메모장 캡쳐 -->
+  <section class="slide-img">
+    <img src="localhost1024.png" alt="오프닝">
+  </section>
+
+  <!-- 02 포트 번호들 -->
+  <section>
+    <p class="mono" style="margin-bottom:20px; letter-spacing:0.12em; font-size:2vw; color:#fff; font-weight:500;">localhost : ____</p>
+    <div class="port-grid">
+      <div class="port-card"><span class="pn">80</span><span class="pd">HTTP</span></div>
+      <div class="port-card"><span class="pn">443</span><span class="pd">HTTPS</span></div>
+      <div class="port-card"><span class="pn">22</span><span class="pd">SSH</span></div>
+      <div class="port-card"><span class="pn">21</span><span class="pd">FTP</span></div>
+      <div class="port-card"><span class="pn">3000</span><span class="pd">React / Next.js</span></div>
+      <div class="port-card"><span class="pn">5173</span><span class="pd">Vite</span></div>
+      <div class="port-card"><span class="pn">4200</span><span class="pd">Angular</span></div>
+      <div class="port-card"><span class="pn">8080</span><span class="pd">Spring</span></div>
+      <div class="port-card"><span class="pn">8000</span><span class="pd">Django / FastAPI</span></div>
+      <div class="port-card"><span class="pn">5500</span><span class="pd">Live Server</span></div>
+      <div class="port-card"><span class="pn">8888</span><span class="pd">Jupyter Notebook</span></div>
+      <div class="port-card"><span class="pn">3306</span><span class="pd">MySQL</span></div>
+      <div class="port-card"><span class="pn">5432</span><span class="pd">PostgreSQL</span></div>
+      <div class="port-card"><span class="pn">27017</span><span class="pd">MongoDB</span></div>
+      <div class="port-card"><span class="pn">6379</span><span class="pd">Redis</span></div>
+      <div class="port-card"><span class="pn">9200</span><span class="pd">Elasticsearch</span></div>
+    </div>
+  </section>
+
+  <!-- 03 localhost:1024 -->
+  <section>
+    <p class="sm mono" style="margin-bottom: 16px;">localhost :</p>
+    <p class="xl mono" style="color:#fff;">1024</p>
+    <p class="sm" style="margin-top:24px;">시스템 권한 없이 서버를 열 수 있는 <span style="color:#fff;">첫 번째 포트</span></p>
+    <p class="sm" style="margin-top:8px;">개발자의 시작점</p>
+  </section>
+
+  <!-- 04 자기소개 + WHY -->
+  <section style="flex-direction:row; justify-content:center; align-items:center; gap:6vw;">
+    <p style="font-size:9vw; font-weight:900; color:#fff; letter-spacing:-0.03em; line-height:1;">자기소개</p>
+    <p style="font-size:4vw; color:#333; font-weight:300;">×</p>
+    <p style="font-size:9vw; font-weight:900; color:#ff2222; letter-spacing:-0.04em; line-height:1;">WHY?</p>
+  </section>
+
+  <!-- 05 開發 -->
+  <section>
+    <div style="display:flex; align-items:center; gap:3vw; flex-wrap:nowrap; white-space:nowrap;">
+      <p style="font-size:10vw; font-weight:900; letter-spacing:-0.02em; color:#fff; line-height:1; margin:0;">開發</p>
+      <p style="font-size:10vw; font-weight:900; letter-spacing:-0.04em; color:#333; line-height:1; margin:0;">Developer</p>
+    </div>
+    <p class="sm" style="margin-top:2vw; font-size:1.2em; color:#666;">지식이나 능력 등을</p>
+    <p class="sm" style="font-size:1.2em; color:#888;"><span style="color:#fff; font-weight:500;">더 나아지도록 이끄는 것</span></p>
+  </section>
+
+  <!-- 06 약력 -->
+  <section>
+    <p class="sm mono" style="margin-bottom:2vw; letter-spacing:0.12em; align-self:flex-start; padding-left:6vw; font-size:1.1vw;">고경명</p>
+    <div class="timeline" style="max-width:860px; font-size:2vw;">
+      <div class="tl-row" style="padding:1.6vw 0;"><span class="tl-y" style="font-size:1.1vw; min-width:120px;">20대 초반</span><span class="tl-t" style="font-size:1.1em; color:#ccc;">대학 자퇴 → 유통 → 매장 운영</span></div>
+      <div class="tl-row" style="padding:1.6vw 0;"><span class="tl-y" style="font-size:1.1vw; min-width:120px;">2024.03</span><span class="tl-t" style="font-size:1.1em; color:#ccc;">입대</span></div>
+      <div class="tl-row" style="padding:1.6vw 0;"><span class="tl-y" style="font-size:1.1vw; min-width:120px;">2025.09</span><span class="tl-t" style="font-size:1.1em; color:#ccc;">전역 → 개발 시작</span></div>
+      <div class="tl-row" style="padding:1.6vw 0; border-bottom:none;"><span class="tl-y" style="font-size:1.1vw; min-width:120px; color:#fff;">2026.03</span><span class="tl-t" style="font-size:1.1em; color:#fff; font-weight:700;">지금 이 자리 <span style="color:#555; font-size:0.8em; font-weight:300;">(예비군 34살에 끝남 ㅋ)</span></span></div>
+    </div>
+  </section>
+
+  <!-- 07 범부 + 주술회전 이미지 -->
+  <section style="flex-direction: row; gap: 80px; align-items: center; justify-content: center; text-align: left;">
+    <div>
+      <p style="font-size:5em; font-weight:900; color:#fff; line-height:1; margin:0;">범부</p>
+      <p style="font-size:2em; font-weight:300; color:#555; margin: 10px 0 24px; font-family:'JetBrains Mono',monospace;">凡夫</p>
+      <p class="sm" style="max-width:320px; color:#666; line-height:1.8;">번뇌에 얽매여<br>생사를 초월하지 못하는<br><span style="color:#ccc;">평범한 사람</span></p>
+    </div>
+    <div id="bumbu-img" style="width:320px; height:320px; border-radius:16px; overflow:hidden; background:#111; display:flex; align-items:center; justify-content:center; border:1px dashed #222;">
+      <!-- 주술회전 이미지 넣으면 자동으로 표시됩니다 -->
+      <img src="주술회전.png" onerror="this.style.display='none'; document.getElementById('bumbu-placeholder').style.display='flex';" style="width:100%;height:100%;object-fit:cover;">
+      <span id="bumbu-placeholder" style="color:#333; font-size:0.8em; font-family:monospace; display:none;">[ 주술회전 이미지 ]</span>
+    </div>
+  </section>
+
+  <!-- 07-2 괴짜 독트함 -->
+  <section style="justify-content:center; align-items:center; padding:2vw;">
+    <div style="display:flex; gap:1.2vw; width:94vw; height:88vh; align-items:stretch;">
+      <div style="flex:2; border-radius:1vw; overflow:hidden; background:#0a0a0a; border:1px solid #1a1a1a; display:flex; align-items:center; justify-content:center;">
+        <img src="괴짜_독트함.png" style="width:100%; height:100%; object-fit:contain; display:block;">
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; gap:1.2vw;">
+        <div style="flex:1; border-radius:1vw; overflow:hidden; background:#0a0a0a; border:1px solid #1a1a1a; display:flex; align-items:center; justify-content:center;">
+          <img src="노션_이름.png" style="width:100%; height:100%; object-fit:contain; display:block;">
+        </div>
+        <div style="flex:1; border-radius:1vw; overflow:hidden; background:#0a0a0a; border:1px solid #1a1a1a; display:flex; align-items:center; justify-content:center;">
+          <img src="괴짜.png" style="width:100%; height:100%; object-fit:contain; display:block;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 AI 뉴스 헤드라인 -->
+  <section style="padding:2vw 3vw; justify-content:flex-start;">
+    <div style="display:grid; grid-template-columns:2fr 1.5fr 1fr; grid-template-rows:1.6fr 1fr 1fr 1fr; gap:0.65vw; width:100%; height:94vh;">
+
+      <!-- 메인 대형 -->
+      <div style="grid-column:1; grid-row:1/3; background:#0a0a0a; border:1px solid #1a1a1a; border-radius:0.7vw; padding:2vw; display:flex; flex-direction:column; justify-content:flex-end;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.72vw; color:#ff2222; letter-spacing:0.12em; margin-bottom:0.8vw;">THE NEW YORK TIMES</div>
+        <div style="font-size:2vw; font-weight:900; color:#fff; line-height:1.2; letter-spacing:-0.02em;">"AI, 10년 내 일자리 절반 소멸시킨다"… 전문가들 일제히 경고</div>
+      </div>
+
+      <div style="grid-column:2; grid-row:1; background:#0a0a0a; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1.2vw; display:flex; flex-direction:column; justify-content:flex-end;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.65vw; color:#ff2222; letter-spacing:0.1em; margin-bottom:0.5vw;">블룸버그</div>
+        <div style="font-size:1.1vw; font-weight:700; color:#fff; line-height:1.3;">골드만삭스 "AI 자동화로 전 세계 3억 개 일자리 위협"</div>
+      </div>
+
+      <div style="grid-column:3; grid-row:1; background:#0a0a0a; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1.1vw; display:flex; flex-direction:column; justify-content:flex-end;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.62vw; color:#ff2222; margin-bottom:0.4vw;">연합뉴스</div>
+        <div style="font-size:0.95vw; font-weight:600; color:#ddd; line-height:1.4;">"AI가 의사·변호사·개발자 모두 대체"… 일자리 대격변 경고</div>
+      </div>
+
+      <div style="grid-column:2; grid-row:2; background:#111; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1.1vw; display:flex; flex-direction:column; justify-content:flex-end;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.65vw; color:#ff2222; margin-bottom:0.4vw;">WIRED</div>
+        <div style="font-size:1.0vw; font-weight:700; color:#ccc; line-height:1.3;">오픈AI 신모델, 인지 테스트에서 인간의 99.9% 능가</div>
+      </div>
+
+      <div style="grid-column:3; grid-row:2; background:#0a0a0a; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1.1vw; display:flex; flex-direction:column; justify-content:flex-end;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.62vw; color:#ff2222; margin-bottom:0.4vw;">조선일보</div>
+        <div style="font-size:0.95vw; font-weight:600; color:#ddd; line-height:1.4;">챗GPT 출시 2년, 이제 AI 없이는 일 못한다</div>
+      </div>
+
+      <div style="grid-column:1; grid-row:3; background:#111; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1vw 1.2vw; display:flex; flex-direction:column; justify-content:center;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.62vw; color:#ff2222; margin-bottom:0.35vw;">MIT 테크놀로지 리뷰</div>
+        <div style="font-size:0.95vw; color:#bbb; line-height:1.3;">AI, 이제 대부분의 전문 개발자보다 코딩 실력 앞서</div>
+      </div>
+
+      <div style="grid-column:2; grid-row:3; background:#0a0a0a; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1vw 1.2vw; display:flex; flex-direction:column; justify-content:center;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.62vw; color:#ff2222; margin-bottom:0.35vw;">더 버지</div>
+        <div style="font-size:0.95vw; color:#bbb; line-height:1.3;">샘 올트먼 "AGI 달성 이제 확신한다"</div>
+      </div>
+
+      <div style="grid-column:3; grid-row:3; background:#111; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1vw 1.1vw; display:flex; flex-direction:column; justify-content:center;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.62vw; color:#ff2222; margin-bottom:0.35vw;">중앙일보</div>
+        <div style="font-size:0.95vw; color:#bbb; line-height:1.3;">AI 시대, 코딩 못하면 도태된다</div>
+      </div>
+
+      <div style="grid-column:1; grid-row:4; background:#0a0a0a; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1vw 1.2vw; display:flex; flex-direction:column; justify-content:center;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.62vw; color:#ff2222; margin-bottom:0.35vw;">월스트리트저널</div>
+        <div style="font-size:0.95vw; color:#bbb; line-height:1.3;">마이크로소프트, 개발자 6,000명 해고… "이제 AI가 일한다"</div>
+      </div>
+
+      <div style="grid-column:2; grid-row:4; background:#111; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1vw 1.1vw; display:flex; flex-direction:column; justify-content:center;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.62vw; color:#ff2222; margin-bottom:0.35vw;">한겨레</div>
+        <div style="font-size:0.95vw; color:#bbb; line-height:1.3;">AI 대체 직업 1위 '프로그래머'… 3년 안에 현실화</div>
+      </div>
+
+      <div style="grid-column:3; grid-row:4; background:#0a0a0a; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1vw 1.1vw; display:flex; flex-direction:column; justify-content:center;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.62vw; color:#ff2222; margin-bottom:0.35vw;">매일경제</div>
+        <div style="font-size:0.95vw; color:#bbb; line-height:1.3;">"AI 네이티브 세대가 온다" 코딩 교육 무용론 급부상</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 08-2 AI 뉴스 헤드라인 (2페이지) -->
+  <section style="padding:2vw 3vw; justify-content:flex-start;">
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; grid-template-rows:1.4fr 1fr 1fr; gap:0.65vw; width:100%; height:94vh;">
+
+      <div style="grid-column:1/3; grid-row:1; background:#0a0a0a; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1.8vw; display:flex; flex-direction:column; justify-content:flex-end;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.68vw; color:#ff2222; letter-spacing:0.1em; margin-bottom:0.7vw;">포춘</div>
+        <div style="font-size:1.6vw; font-weight:900; color:#fff; line-height:1.25;">엔비디아 CEO "5년 내 모든 직업이 AI로 바뀐다"</div>
+      </div>
+
+      <div style="grid-column:3/5; grid-row:1; background:#111; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1.8vw; display:flex; flex-direction:column; justify-content:flex-end;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.68vw; color:#ff2222; letter-spacing:0.1em; margin-bottom:0.7vw;">파이낸셜타임스</div>
+        <div style="font-size:1.5vw; font-weight:800; color:#fff; line-height:1.25;">오픈AI, 기업가치 43조 원에 55조 투자 유치… 스타트업 역대 최대</div>
+      </div>
+
+      <div style="grid-column:1; grid-row:2; background:#0a0a0a; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1.1vw; display:flex; flex-direction:column; justify-content:flex-end;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.62vw; color:#ff2222; margin-bottom:0.4vw;">테크크런치</div>
+        <div style="font-size:0.95vw; font-weight:700; color:#ddd; line-height:1.35;">구글 시니어 개발자보다 AI 코드 품질 더 높아… 연구 결과</div>
+      </div>
+
+      <div style="grid-column:2; grid-row:2; background:#111; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1.1vw; display:flex; flex-direction:column; justify-content:flex-end;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.62vw; color:#ff2222; margin-bottom:0.4vw;">로이터</div>
+        <div style="font-size:0.95vw; font-weight:700; color:#ddd; line-height:1.35;">챗GPT, 사법시험·의사면허·공인회계사 시험 1주 만에 모두 합격</div>
+      </div>
+
+      <div style="grid-column:3; grid-row:2; background:#0a0a0a; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1.1vw; display:flex; flex-direction:column; justify-content:flex-end;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.62vw; color:#ff2222; margin-bottom:0.4vw;">동아일보</div>
+        <div style="font-size:0.95vw; font-weight:600; color:#ddd; line-height:1.35;">AI가 6개월 만에 스타트업 창업… "공동창업자 필요없다"</div>
+      </div>
+
+      <div style="grid-column:4; grid-row:2; background:#111; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1.1vw; display:flex; flex-direction:column; justify-content:flex-end;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.62vw; color:#ff2222; margin-bottom:0.4vw;">네이처</div>
+        <div style="font-size:0.95vw; font-weight:600; color:#ddd; line-height:1.35;">구글 딥마인드, 50년 미해결 수학 난제 하룻밤 만에 풀었다</div>
+      </div>
+
+      <div style="grid-column:1; grid-row:3; background:#111; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1vw 1.1vw; display:flex; flex-direction:column; justify-content:center;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.62vw; color:#ff2222; margin-bottom:0.35vw;">비즈조선</div>
+        <div style="font-size:0.9vw; color:#bbb; line-height:1.3;">신입 개발자 채용 급감… "AI가 주니어 역할 대신"</div>
+      </div>
+
+      <div style="grid-column:2; grid-row:3; background:#0a0a0a; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1vw 1.1vw; display:flex; flex-direction:column; justify-content:center;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.62vw; color:#ff2222; margin-bottom:0.35vw;">가디언</div>
+        <div style="font-size:0.9vw; color:#bbb; line-height:1.3;">일론 머스크 "2026년, AI가 전 인류를 합친 것보다 똑똑해진다"</div>
+      </div>
+
+      <div style="grid-column:3; grid-row:3; background:#111; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1vw 1.1vw; display:flex; flex-direction:column; justify-content:center;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.62vw; color:#ff2222; margin-bottom:0.35vw;">ZD넷코리아</div>
+        <div style="font-size:0.9vw; color:#bbb; line-height:1.3;">바이브코딩 시대 — "코드는 몰라도 제품은 만든다"</div>
+      </div>
+
+      <div style="grid-column:4; grid-row:3; background:#0a0a0a; border:1px solid #1a1a1a; border-radius:0.7vw; padding:1vw 1.1vw; display:flex; flex-direction:column; justify-content:center;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.62vw; color:#ff2222; margin-bottom:0.35vw;">앤트로픽 블로그</div>
+        <div style="font-size:0.9vw; color:#bbb; line-height:1.3;">클로드, 이제 며칠짜리 코딩 프로젝트도 자율적으로 완성</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 09 비관론/낙관론 다이어그램 -->
+  <section>
+    <div class="spectrum">
+      <div class="spec-labels">
+        <span style="color:#ff6666;">비관론자</span>
+        <span style="color:#6699ff;">낙관론자</span>
+      </div>
+      <div class="spec-bar">
+        <!-- 비관론자 dot -->
+        <span class="spec-dot" style="left:5%;"></span>
+        <span class="spec-dot-label" style="left:5%; top:-38px; color:#ff6666; font-size:0.75em;">비관론자</span>
+        <!-- 낙관론자 dot -->
+        <span class="spec-dot" style="left:95%;"></span>
+        <span class="spec-dot-label" style="left:95%; top:-38px; color:#6699ff; font-size:0.75em;">낙관론자</span>
+        <!-- 아무생각없는사람 -->
+        <span class="spec-dot" style="left:50%; background:#333; width:14px; height:14px;"></span>
+        <span class="spec-dot-label" style="left:50%; bottom:-38px; top:auto; color:#444; font-size:0.72em;">아무 생각 없는 사람</span>
+        <!-- 나 -->
+        <span class="spec-dot me" style="left:28%;"></span>
+        <span class="spec-dot-label" style="left:28%; top:-44px; color:#ff2222; font-weight:900; font-size:0.95em;">나</span>
+      </div>
+      <p class="sm" style="margin-top:40px; font-size:0.9em;">비관론에 가깝지만 — <span style="color:#fff;">아직 시간은 남았다</span></p>
+    </div>
+  </section>
+
+  <!-- 10 GPT / Gemini / Claude -->
+  <section>
+    <p style="font-size:1.8vw; color:#555; font-family:'JetBrains Mono',monospace; letter-spacing:0.1em; margin-bottom:5vh;">이미 우리 옆에 있다</p>
+    <div class="ai-logos" style="gap:10vw;">
+      <div class="ai-logo">
+        <div class="ai-icon" style="width:16vw; height:16vw; background:#10a37f; border-radius:3vw; border:none;">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/openai.svg"
+               style="width:55%; height:55%; object-fit:contain; filter:brightness(0) invert(1);">
+        </div>
+        <span class="ai-label" style="font-size:1.8vw; margin-top:1.5vw; color:#888;">ChatGPT</span>
+      </div>
+      <div class="ai-logo">
+        <div class="ai-icon" style="width:16vw; height:16vw; background:#1a73e8; border-radius:3vw; border:none;">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/googlegemini.svg"
+               style="width:55%; height:55%; object-fit:contain; filter:brightness(0) invert(1);">
+        </div>
+        <span class="ai-label" style="font-size:1.8vw; margin-top:1.5vw; color:#888;">Gemini</span>
+      </div>
+      <div class="ai-logo">
+        <div class="ai-icon" style="width:16vw; height:16vw; background:#cc785c; border-radius:3vw; border:none;">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/claude.svg"
+               style="width:55%; height:55%; object-fit:contain; filter:brightness(0) invert(1);">
+        </div>
+        <span class="ai-label" style="font-size:1.8vw; margin-top:1.5vw; color:#888;">Claude</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 그린컴퓨터아트학원 -->
+  <section>
+    <div id="school-img" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+      <img src="학원.png" style="max-width:90%; max-height:500px; border-radius:12px; object-fit:contain;"
+           onerror="this.style.display='none'; document.getElementById('school-txt').style.display='block';">
+      <div id="school-txt" style="display:none;">
+        <p class="lg">그린컴퓨터<br>아트학원</p>
+        <p class="sm" style="margin-top:16px;">그리고 공욱재 강사님</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 맥락 -->
+  <section>
+    <p class="xl" style="font-size:7em; letter-spacing:-0.04em;">맥락</p>
+    <p class="sm mono" style="margin-top:20px; letter-spacing:0.08em; color:#444;">context</p>
+  </section>
+
+  <!-- 13 플로우 다이어그램 -->
+  <section>
+    <div class="flow-diagram">
+      <div class="flow-col">
+        <div class="flow-col-label">// 수업에서 배운 것</div>
+        <div class="flow-item">Notion</div>
+        <div class="flow-item">메모</div>
+        <div class="flow-item">계획 세우기</div>
+        <div class="flow-item">이름 짓기</div>
+        <div class="flow-item">분해하기</div>
+      </div>
+      <div class="flow-arrow-mid">→</div>
+      <div class="flow-col">
+        <div class="flow-col-label">// 실제로는</div>
+        <div class="flow-item result">DB 설계 · 아카이빙 · 워크플로우</div>
+        <div class="flow-item result">프롬프트 엔지니어링</div>
+        <div class="flow-item result">코드 아키텍처 설계</div>
+        <div class="flow-item result">변수명 · 함수명 · 파일 구조</div>
+        <div class="flow-item result">개발 = 쪼개고 재조립</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 코딩이란? -->
+  <section>
+    <p class="sm" style="margin-bottom:24px; color:#555;">내가 생각하는 개발 / 코딩이란?</p>
+    <p class="lg" style="line-height:1.3;">내 생각을<br><span class="red">논리적으로</span><br>글쓰는 것</p>
+  </section>
+
+  <!-- 15 크롬 확장 -->
+  <section>
+    <p class="sm mono" style="margin-bottom:16px; letter-spacing:0.1em; color:#ff2222;">01 / 내 생각을 구현했다</p>
+    <p class="md">Chrome 확장 프로그램</p>
+    <p class="sm" style="margin-top:10px;">YouTube 시청기록 정리 · Chrome Web Store 배포</p>
+    <a href="https://gokomong.github.io/Youtbe_History_Cleaner_Support_Page-/index.html" target="_blank" style="text-decoration:none; width:100%; max-width:800px;">
+      <div class="work-ph" style="cursor:pointer; border-color:#333; transition:border-color 0.2s;">
+        <img src="크롬_확장_스크린샷.png" style="width:100%; height:100%; object-fit:cover; border-radius:12px;">
+      </div>
+    </a>
+  </section>
+
+  <!-- 16 여자친구 CRM -->
+  <section>
+    <p class="sm mono" style="margin-bottom:16px; letter-spacing:0.1em; color:#ff2222;">02 / 남의 문제를 해결했다</p>
+    <p class="md">여자친구 CRM</p>
+    <p class="sm" style="margin-top:10px;">에스테틱숍 고객 관리 시스템 · 실제로 쓰이고 있다</p>
+    <div class="work-ph">
+      <img src="CRM_스크린샷.png" style="width:100%; height:100%; object-fit:cover; border-radius:12px;">
+    </div>
+  </section>
+
+  <!-- 17 사이드 프로젝트 -->
+  <section>
+    <p class="sm mono" style="margin-bottom:16px; letter-spacing:0.1em; color:#ff2222;">03 / 지금 만들고 있다</p>
+    <p class="md">사이드 프로젝트 ×6</p>
+    <p class="sm" style="margin-top:10px;">진행 중 · 습작은 그보다 훨씬 더 많다</p>
+    <div style="display:flex; gap:12px; width:100%; max-width:800px; height:340px;">
+      <div style="flex:1; border-radius:12px; overflow:hidden; background:#0a0a0a; border:1px solid #1a1a1a;">
+        <img src="사이드_프로젝트_스크린샷1.png" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div style="flex:1; border-radius:12px; overflow:hidden; background:#0a0a0a; border:1px solid #1a1a1a;">
+        <img src="사이드_프로젝트_스크린샷2.png" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 클로징 -->
+  <section>
+    <p class="lg" style="line-height:1.4;">이제 진짜<br>내가 만들고 싶었던 것을<br>만들고 있다</p>
+  </section>
+
+  <!-- 19 WHY? 빨강 (대칭) -->
+  <section>
+    <p class="xl red" style="font-size:8em; letter-spacing:-0.04em;">WHY?</p>
+    <p class="sm" style="margin-top:24px; font-size:0.95em; color:#333;">저는 어떤 사람입니까?</p>
+  </section>
+
+  <!-- 21 차무식 -->
+  <section>
+    <p class="lg" style="line-height:1.4; margin-bottom:4vw;">관심이 있으면<br><span style="color:#ff2222;">알 수 있는겁니다</span></p>
+    <a href="https://www.youtube.com/shorts/5WgB8mQzy5Q" target="_blank" style="text-decoration:none;">
+      <div style="display:flex; align-items:center; gap:1.4vw; background:#0d0d0d; border:1px solid #222; border-radius:1vw; padding:1.2vw 2vw; cursor:pointer;">
+        <div style="width:3.2vw; height:3.2vw; background:#ff0000; border-radius:0.6vw; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <svg viewBox="0 0 24 24" style="width:55%; height:55%; fill:white;"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div style="text-align:left;">
+          <p style="font-size:1vw; color:#fff; font-weight:600; margin:0 0 0.2vw;">차무식 — 관심이 있으면 알 수 있는겁니다</p>
+          <p style="font-family:'JetBrains Mono',monospace; font-size:0.7vw; color:#444; margin:0;">youtube.com/shorts/5WgB8mQzy5Q</p>
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <!-- 20 GitHub + 감사합니다 -->
+  <section>
+    <div style="display:flex; flex-direction:column; align-items:center; gap:3vw;">
+      <div style="display:flex; align-items:center; gap:1.2vw;">
+        <div style="width:3.2vw; height:3.2vw; background:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center;">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/github.svg"
+               style="width:65%; height:65%; object-fit:contain; filter:brightness(0);">
+        </div>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:1.4vw; color:#666; letter-spacing:0.04em;">github.com/<span style="color:#fff;">gokomong</span></span>
+      </div>
+      <div style="background:#0d0d0d; border:1px solid #1a1a1a; border-radius:1vw; padding:1.2vw;">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&color=ffffff&bgcolor=0d0d0d&data=https://github.com/gokomong"
+             style="width:14vw; height:14vw; display:block; image-rendering:crisp-edges;">
+      </div>
+      <p class="lg" style="font-size:5vw; letter-spacing:-0.02em; margin-top:0.5vw;">감사합니다</p>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'none',
+    controls: false,
+    progress: false,
+    slideNumber: false,
+    center: false,
+    margin: 0,
+    width: "100%",
+    height: "100%",
+    minScale: 1,
+    maxScale: 1,
+    disableLayout: true,
+  });
+</script>
+<script type="module" src="pretext-anim.js"></script>
+</body>
+</html>
